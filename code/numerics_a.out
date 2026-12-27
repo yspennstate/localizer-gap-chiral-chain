@@ -1,0 +1,7 @@
+sample: kappa=1e-10 h=16.35 unit=401 rho=3607 lambda=7.1045e-09 lambda/kappa=71.0 extrema in |u|<3: 8
+scatter: kappa=1e-16 E/kappa=4072 samples 40, counts agree in 32, points 204, median |x-e| 8.29e-03, largest 6.79e-01 (units h^2/sigma^2)
+match: kappa=1e-06 h=8.73 exact 276/400 within one 341/400
+match: kappa=1e-10 h=16.92 exact 333/400 within one 376/400
+match: kappa=1e-16 h=29.80 exact 272/300 within one 292/300
+match: kappa=1e-24 h=47.41 exact 190/200 within one 196/200
+match: kappa=1e-32 h=65.25 exact 141/150 within one 144/150

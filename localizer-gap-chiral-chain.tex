@@ -1,0 +1,557 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The localizer gap of a disordered chiral chain},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\sig}{\mathrm{sig}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title{\bfseries The localizer gap of a disordered chiral chain}
+\author{Yitzchak Shmalo\thanks{Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}.
+Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{26 December 2026}
+
+\emergencystretch=1.5em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The gap of the spectral localizer of Loring and Schulz-Baldes measures how well the index it computes is protected.
+We find the size of this gap, as the weight $\kappa$ of the position operator goes to zero, for a chiral chain with
+random hoppings $a$ and $b$, such as the disordered Su--Schrieffer--Heeger model. At the transition the gap, divided
+by $\kappa\ln^2\kappa$, converges in distribution to a multiple of the distance from the origin to the nearest $1$-extremum of
+a Brownian motion, and half the signature is $0$ or $-1$ with equal probability, independently of it. On the same scale
+the whole spectrum near zero converges to the positions of the $1$-maxima and the negated positions of the $1$-minima
+of the motion. Away from the
+transition, when rare regions of the other phase occur, the gap is $\kappa^{1/(1+2\mu)+o(1)}$, where $\mu>0$ solves
+$\E(a/b)^{\pm2\mu}=1$, so it measures the dynamical exponent of the Griffiths phase.
+\end{abstract}
+
+{\sloppy\noindent\textbf{Keywords:} spectral localizer, chiral chain, Su--Schrieffer--Heeger model, infinite
+randomness, Griffiths phase, Sinai walk.\par}
+
+\noindent\textbf{MSC (2020):} 82B44, 81Q10, 47B36, 60K37, 46L80.
+
+\section{Introduction}\label{sec:intro}
+The spectral localizer of Loring and Schulz-Baldes is a finite self-adjoint matrix built from the part of a
+Hamiltonian near a point. For a Hamiltonian with a spectral gap and small enough $\kappa$ its signature is an index
+pairing and its own gap is bounded below \cite{LS17,LSodd}. Without a spectral gap less is known. Stoiber treats the
+mobility gap regime with the localizer of the flattened Hamiltonian \cite{Sto}, the direct proof of the index
+formula by Berkolaiko, Shapiro and White does not treat that regime \cite{BSW}, and for semimetals the
+half-signature counts Dirac points \cite{SBS}. The gap of the localizer is what makes the computed index stable, and
+in a disordered sample it is the quantity one does not control. We determine its size, as $\kappa\to0$, for the
+simplest disordered topological system, the chiral chain
+\[
+\ldots\;A_n\stackrel{a_n}{\;\mbox{---}\;}B_n\stackrel{b_n}{\;\mbox{---}\;}A_{n+1}\;\ldots
+\]
+with independent random hoppings $a_n$ inside the cells and $b_n$ between them. For constant hoppings this is the
+model of Su, Schrieffer and Heeger \cite{SSH} (Figure~\ref{fig:scheme} shows the chain and its localizer). With disorder the chain still has two phases, told apart by a
+winding number that survives in the absence of a spectral gap \cite{MSHSP}. At the transition between them
+$\E\ln a=\E\ln b$, the localization length at zero energy diverges and the density of states has the singularity
+found by Dyson \cite{Dyson}. Near the transition there are Griffiths phases, in which long rare regions of the
+opposite phase give states of very small energy, with a density of states governed by an exponent that depends
+continuously on the law of the hoppings \cite{BCGL,Fisher,BF,IR}; their topology is studied in \cite{MA}. Numerical
+comparisons of the localizer with other topological markers of this chain are recent \cite{Numerics}. The limit law
+and the exponent below concern the localizer itself, at energy scales set by $\kappa$, and do not follow from the
+density of states. We are not aware of an earlier determination of the size of this gap for a disordered chain.
+
+Let $g_\kappa$ be the gap of the localizer. We prove three statements. At the transition $g_\kappa$ is of size
+$\kappa\ln^2\kappa$, and the rescaled gap has a universal limit law (Theorem~\ref{thm:crit}). On the same scale the
+whole spectrum near zero converges to a point process read off the extrema of a Brownian motion
+(Theorem~\ref{thm:spec}). In a Griffiths phase
+$g_\kappa$ is of size $\kappa^{z/(z+1)}$ up to factors $\kappa^{o(1)}$, where $z$ is the dynamical exponent of the
+phase (Theorem~\ref{thm:griff}). Both come from the same picture. \phantomsection\label{nt:V}Put
+\begin{equation}\label{defV}
+V(0)=0,\qquad V(n+1)-V(n)=\ln a_n-\ln b_n=:\xi_n .
+\end{equation}
+\input{fig_scheme}
+A zero mode of the chain on the $A$ sites is proportional to $(-1)^ne^{V(n)}$, and one
+on the $B$ sites to $(-1)^ne^{-V(n)}/a_n$. So an approximate zero mode sits at a high maximum of $V$ on the $A$
+sites, or at a deep minimum on the $B$ sites, and on it the localizer acts as multiplication by $\kappa x$ or
+$-\kappa x$, where $x$ is its position. A mode whose maximum or minimum is surrounded by a change of $V$ of size
+$h$ has energy of order $e^{-h}$ in the chain. The localizer therefore has an eigenvalue of size at most $g$
+exactly when $V$ has an extremum of depth about $\ln(1/g)$ within distance $g/\kappa$ of the centre. The extrema
+of a given depth are those of Neveu and Pitman \cite{NP}. The same extrema of the same kind of potential organise
+the walk of Sinai in a random environment \cite{Sinai} and the strong disorder renormalization of the random Ising
+chain and of that walk \cite{Fisher,LDMF}. The proof turns the word ``about'' into an
+estimate by following the pivots of the triangular factorization of $L_\kappa-\lambda$, which obey a one step
+recursion (Appendix~\ref{sec:pivots}).
+
+A list of symbols is in the \hyperref[app:notation]{table of notation} at the end.
+
+\section{The model and the results}\label{sec:model}
+\phantomsection\label{nt:rho}Fix $\rho\in\mathbb N$. The chain on the cells $-\rho\le n\le\rho$ is the Jacobi matrix $H$ on
+$\mathbb C^{2(2\rho+1)}$, with the sites ordered $A_{-\rho},B_{-\rho},A_{-\rho+1},\ldots,B_\rho$, zero diagonal
+and off-diagonal entries $a_{-\rho},b_{-\rho},a_{-\rho+1},\ldots,a_\rho$. Let $J$ be $1$ on the $A$ sites and
+$-1$ on the $B$ sites, so that $JHJ=-H$, and let $X$ multiply both sites of cell $n$ by $n$. For $\kappa>0$ the
+odd spectral localizer \cite{LSodd} is
+\[
+L_\kappa=H+\kappa XJ ,
+\]
+\phantomsection\label{nt:L}a Jacobi matrix with diagonal $\kappa n$ on $A_n$ and $-\kappa n$ on $B_n$. Its gap and
+half-signature are
+\[
+g_\kappa=\min\{\abs\lambda:\lambda\in\mathrm{spec}\,L_\kappa\},\qquad
+s_\kappa=\tfrac12\,\sig\,L_\kappa .
+\]
+We assume throughout that the pairs $(a_n,b_n)$, $n\in\Z$, are independent and identically distributed and that
+\phantomsection\label{nt:M}$e^{-M}\le a_n,b_n\le e^{M}$ for a constant $M$. The radius $\rho$ may depend on
+$\kappa$.
+
+\begin{theorem}[the transition]\label{thm:crit}\phantomsection\label{nt:crit}
+Suppose $\E\xi_0=0$ and $\sigma^2=\E\xi_0^2>0$, and let $\rho/\ln^2\kappa\to\infty$ as $\kappa\to0$. Then
+\[
+\Big(\frac{\sigma^2g_\kappa}{\kappa\ln^2\kappa},\;s_\kappa\Big)\longrightarrow(\zeta,-\eta)
+\qquad\text{in distribution,}
+\]
+where $\zeta$ and $\eta$ are independent, $\eta$ takes the values $0$ and $1$ with probability $1/2$, and
+\begin{equation}\label{S}
+\P(\zeta>x)=S(x):=\frac{32}{\pi^3}\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)^3}\,
+e^{-(2k+1)^2\pi^2x/4}\qquad(x\ge0).
+\end{equation}
+Moreover $\E\zeta=5/12$.
+\end{theorem}
+
+\phantomsection\label{nt:Pi}Theorem~\ref{thm:crit} is about the eigenvalues closest to zero. More is true. Let $B$
+be a standard Brownian motion on the line with $B(0)=0$ and let $\Pi$ be the set formed by the positions of the
+$1$-maxima of $B$ and the negatives of the positions of its $1$-minima, the $1$-extrema being those of Neveu and Pitman
+\cite{NP}, recalled in Appendix~\ref{sec:crit}.
+
+\begin{theorem}[the spectrum at the transition]\label{thm:spec}
+Under the assumptions of Theorem~\ref{thm:crit} the numbers $\sigma^2\lambda/(\kappa\ln^2\kappa)$,
+$\lambda\in\mathrm{spec}\,L_\kappa$, converge in distribution to $\Pi$, as point processes on $\mathbb R$ with the vague
+topology.
+\end{theorem}
+
+Consecutive $1$-extrema are at mean distance $1$, so $\Pi$ has on average one point per unit length: near zero the
+localizer has about $\sigma^2/(\kappa\ln^2\kappa)$ eigenvalues per unit of energy, one for each deep extremum of $V$.
+
+\begin{theorem}[Griffiths phases]\label{thm:griff}\phantomsection\label{nt:griff}
+Suppose $\E\xi_0<0$ and $\P(\xi_0>0)>0$, let $\mu>0$ be the root of $\E e^{2\mu\xi_0}=1$, and let
+$\rho\ge1/\kappa$. Then, in probability as $\kappa\to0$,
+\[
+\frac{\ln g_\kappa}{\ln\kappa}\longrightarrow\frac1{1+2\mu},\qquad s_\kappa\longrightarrow-1 .
+\]
+If $\E\xi_0>0$, $\P(\xi_0<0)>0$ and $\E e^{-2\mu\xi_0}=1$, the first limit is the same and $s_\kappa\to0$.
+\end{theorem}
+
+\phantomsection\label{nt:z}The number $z=1/(2\mu)$ is the dynamical exponent of the Griffiths phase \cite{IR}, and
+$1/(1+2\mu)=z/(z+1)$. As the transition is approached $\mu\to0$, and the exponent tends to $1$, in agreement with
+Theorem~\ref{thm:crit}. A chain in a Griffiths phase has no spectral gap. By Theorem~\ref{thm:griff} the
+half-signature of the localizer of $H$ itself, without flattening, is still $-1$ when the $b_n$ dominate and $0$ when
+the $a_n$ do, with probability tending to one, in agreement with the winding number of \cite{MSHSP}, while the gap
+that protects it goes to zero like a power of $\kappa$.
+
+\section{How the proofs go}\label{sec:idea}
+The factorization $L_\kappa-\lambda=G\,\mathrm{diag}(\ldots,y_n,e_n,\ldots)\,G^*$ with $G$ unit lower bidiagonal
+has pivots $y_n$ on the $A$ sites which obey
+\[
+y_{n+1}=\kappa(n+1)-\lambda+\frac{b_n^2\,y_n}{a_n^2+(\kappa n+\lambda)\,y_n} .
+\]
+While $\kappa$ and $\lambda$ can be neglected, $\abs{y_n}$ follows $e^{-2V(n)}$. The number of eigenvalues below
+$\lambda$ changes from its trivial value only at cells where $\abs{y_n}$ becomes so large that
+$a_n^2+(\kappa n+\lambda)y_n$ is negative. On a long rising or falling stretch of $V$ around the centre this happens
+the same number of times for every $\lambda\in[-g,g]$, so there is no eigenvalue in $(-g,g)$ (Lemmas~\ref{lem:up}
+and~\ref{lem:down}). If instead $V$ has a deep enough extremum close to the centre, a zero mode cut off around it is
+an approximate eigenvector (Lemma~\ref{lem:mode}). The two theorems then follow from the behaviour of the random
+walk $V$: its Brownian limit in one case, and the large deviations of its rare runs against the drift in the other.
+Figure~\ref{fig:cases} shows the three situations. For Theorem~\ref{thm:spec} the pivots are followed through any
+number of stretches: at a deep maximum $x$ of $V$ the pivot is small with the sign of $x-\lambda/\kappa$, at a deep
+minimum $w$ it is large with the sign of $w+\lambda/\kappa$, and this determines the number of eigenvalues below
+$\lambda$. The first lemmas are proved in Appendices~\ref{sec:pivots} and~\ref{sec:modes}, the theorems in
+Appendices~\ref{sec:crit}, \ref{sec:spec} and~\ref{sec:griff}.
+\input{fig_cases}
+
+\input{numerics}
+
+\section{Open problems}\label{sec:open}
+\input{open}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper}, which is developed with
+Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain
+framework~\cite{BrainFramework}. The results rest on the spectral localizer of Loring and
+Schulz-Baldes~\cite{LS17,LSodd} and on the renewal theorem of Neveu and Pitman~\cite{NP}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Code and data availability}
+The programs and seeds behind every figure, with their output, are in the repository named below. No other data are
+used.
+
+The shared memory the work used, Math
+Brain, is described at \url{https://github.com/yspennstate/math-brain-public}.
+
+\smallskip\noindent\url{https://github.com/yspennstate/localizer-gap-chiral-chain}
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI systems that prove mathematical results. One session of Claude
+(model claude-sonnet-5-6, in Claude Code) proposed the statements, wrote the proofs, the programs
+and the text, and ran the computations. A second session of Claude, of the same model,
+then read the model, the three theorems and their proofs, and the first session made the corrections that read asked
+for. The first session worked inside the Brain framework with its shared memory, Math Brain, which is described at
+\url{https://github.com/yspennstate/math-brain-public} and has its public atlas at
+\url{https://yspennstate.github.io/math-brain/}. The argument rests on the work of the mathematicians and
+physicists cited, above all Loring and Schulz-Baldes on the localizer~\cite{LS17,LSodd} and Neveu and Pitman on
+the extrema of Brownian motion~\cite{NP}. The author set the research direction. The author takes full responsibility for the content.
+
+\clearpage
+\appendix
+\section*{Appendices}
+\section{The pivot recursion}\label{sec:pivots}
+Fix real $\lambda$ and write $L_\kappa-\lambda=G\,\mathrm{diag}(y_{-\rho},e_{-\rho},\ldots,y_\rho,e_\rho)\,G^*$
+with $G$ unit lower bidiagonal; $y_n$ belongs to $A_n$ and $e_n$ to $B_n$. For all but finitely many $\lambda$ the
+factorization exists, no pivot vanishes, and the denominators below are not zero. Only such $\lambda$ are used.
+Put
+\[
+c_n=\kappa n+\lambda,\qquad c'_n=\kappa(n+1)-\lambda .
+\]
+\phantomsection\label{nt:y}Then $y_{-\rho}=-\kappa\rho-\lambda$, $e_n=-c_n-a_n^2/y_n=-(a_n^2+c_ny_n)/y_n$, and
+\begin{equation}\label{rec}
+y_{n+1}=c'_n+v_n,\qquad v_n=\frac{b_n^2\,y_n}{a_n^2+c_ny_n}.
+\end{equation}
+
+\begin{lemma}[counting]\label{lem:count}
+The number of eigenvalues of $L_\kappa$ below $\lambda$ is $2\rho+1+\sum_nq_n$, \phantomsection\label{nt:q}where $q_n=-\sgn y_n$ if
+$a_n^2+c_ny_n<0$ and $q_n=0$ otherwise.
+\end{lemma}
+\begin{proof}
+By Sylvester's law of inertia the number is that of the negative pivots. If $a_n^2+c_ny_n>0$, then $y_n$ and $e_n$
+have opposite signs, so cell $n$ has one negative pivot. If $a_n^2+c_ny_n<0$, they have the same sign, so cell
+$n$ has two negative pivots when $y_n<0$ and none when $y_n>0$.
+\end{proof}
+
+So a cell counts only when $\abs{y_n}$ exceeds $a_n^2/\abs{c_n}$ with the sign opposite
+to that of $c_n$. When $\kappa$ and $\lambda$ are neglected, \eqref{rec} reads
+$y_{n+1}=e^{-2\xi_n}y_n$, so $\abs{y_n}$ follows $e^{-2V(n)}$: it is large where $V$ is low. The two lemmas below
+make this precise on a stretch where $V$ goes up and on a stretch where it goes down.
+
+\phantomsection\label{nt:stretch}Fix $g>0$, $\eps\in(0,1)$, $\theta\in(0,\tfrac12]$, and integers $-\rho<p<r<\rho$ with
+\[
+p<-(1+\eps)R,\qquad r>(1+\eps)R,\qquad R=g/\kappa .
+\]
+Put $\beta=\kappa(\max\{\abs p,r\}+1)+g$, so that $\abs{c_n},\abs{c'_n}\le\beta$ for $p-1\le n\le r$ and
+$\abs\lambda\le g$. \phantomsection\label{nt:R}For $\abs\lambda\le g$ the pivots to the left of $-R$ are simple:
+if $n+1\le-R$ then $c_n<0$ and $c'_n\le0$, so by \eqref{rec} and induction from $y_{-\rho}<0$ we have $y_n<0$ for
+all $n\le-R$, and $q_n=0$ for all $n<-R$. In particular $v_{p-1}<0$ with $\abs{v_{p-1}}\le b^2_{p-1}/\abs{c_{p-1}}$,
+and so
+\begin{equation}\label{start}
+\eps g\le\abs{y_p}\le\beta+\frac{e^{2M}}{\eps g}.
+\end{equation}
+To the right of $R$ they are simple too: if $n\ge R$ and $y_n>0$ then $c_n\ge0$, $c'_n>0$ and $y_{n+1}>0$, and
+$q_n=0$.
+
+\begin{lemma}[rising stretch]\label{lem:up}\phantomsection\label{nt:U}
+For $p\le n\le r$ let
+\[
+U_n=\Big(\beta+\frac{e^{2M}}{\eps g}\Big)e^{\theta(n-p)-2(V(n)-V(p))}
++\beta\sum_{p<m\le n,\;m<R}e^{\theta(n-m)-2(V(n)-V(m))} .
+\]
+Suppose that $\beta U_n\le\theta e^{-2M}/2$ for $-R-1\le n\le r$ and that $U_r\le\eps g\,e^{-4M}/4$. Then
+$L_\kappa$ has no eigenvalue in $(-g,g)$ and $s_\kappa=0$.
+\end{lemma}
+\begin{proof}
+Let $\abs\lambda\le g$. We show by induction over $n\in[p,r]$ that $\abs{y_n}\le U_n$ whenever $y_n<0$, and
+whenever $y_n>0$ and $c_n<0$. At $n=p$ this is \eqref{start}. Note that $U_{n+1}=e^\theta e^{-2\xi_n}U_n$, plus
+$\beta$ if $n+1<R$, and that the hypothesis gives $\abs{c_ny_n}\le a_n^2\theta/2$ whenever $n\ge-R-1$ and
+$\abs{y_n}\le U_n$.
+
+Let $y_{n+1}<0$. If $y_n<0$, then $v_n<0$ and $\abs{v_n}\le e^{\theta}e^{-2\xi_n}\abs{y_n}$: for $c_n\le0$ the
+denominator in \eqref{rec} is at least $a_n^2$, and for $c_n>0$ it is at least $a_n^2(1-\theta/2)$, because then
+$n>-R-1$. Also $\abs{y_{n+1}}\le\abs{v_n}+\max\{-c'_n,0\}$, and $c'_n<0$ only if $n+1<R$. If $y_n>0$, then
+$a_n^2+c_ny_n>0$: this is clear if $c_n\ge0$, and if $c_n<0$ then $\abs{c_ny_n}<a_n^2$, because $y_n>0$ forces
+$n>-R$. So $v_n>0$, hence $c'_n<0$, $n+1<R$
+and $\abs{y_{n+1}}\le\abs{c'_n}\le\beta$.
+
+Let $y_{n+1}>0$ and $c_{n+1}<0$, so that $n+1<R$ and $c_n<0$. If $y_n>0$, then $v_n\le e^{\theta}e^{-2\xi_n}y_n$
+and $y_{n+1}\le v_n+\max\{c'_n,0\}$. If $y_n<0$, then $v_n<0$ and $y_{n+1}\le c'_n\le\beta$. This ends the
+induction.
+
+A cell with $q_n\ne0$ has $c_ny_n<-a_n^2$. For $p\le n\le r$ and $n\ge-R-1$ this contradicts
+$\abs{y_n}\le U_n$; for $n<-R$ we saw that $q_n=0$. Next, $y_{r+1}>0$. This is clear if $y_r>0$. If $y_r<0$, then
+$\abs{v_r}\le2e^{4M}U_r\le\eps g/2$, while $c'_r>\eps g$. So $y_n>0$ and $q_n=0$ for all $n>r$. Hence
+$\sum q_n=0$ for every admissible $\lambda\in[-g,g]$, and Lemma~\ref{lem:count} gives both claims.
+\end{proof}
+
+\begin{lemma}[falling stretch]\label{lem:down}\phantomsection\label{nt:W}
+For $p\le n\le r$ let
+\begin{align*}
+W_n&=\frac1{\eps g}e^{\theta(n-p)+2(V(n)-V(p))}
++\beta e^{2M}\sum_{p<m\le n,\;m<R+1}e^{\theta(n-m+1)+2(V(n)-V(m))},\\
+W^+_n&=2\beta e^{2M}\sum_{p<m\le n}e^{\theta(n-m+1)+2(V(n)-V(m))}.
+\end{align*}
+Suppose that $\beta^2\le e^{-2M}/2$, that $\beta W_n\le\theta/2$ and $\beta W^+_n\le\theta/2$ for
+$-R-1\le n\le r$, and that $W_r<\eps g\,e^{-2M}$. Then $L_\kappa$ has no eigenvalue in $(-g,g)$ and $s_\kappa=-1$.
+\end{lemma}
+\begin{proof}
+Let $\abs\lambda\le g$. Call $n\ge p$ a passage if $a_n^2+c_ny_n<0$. As long as none has occurred, $y_n<0$ and
+$1/\abs{y_n}\le W_n$. At $n=p$ this is \eqref{start}. For the step, $v_n<0$ and
+\[
+\frac1{\abs{v_n}}=\frac{a_n^2}{b_n^2\abs{y_n}}-\frac{c_n}{b_n^2}\le e^{-\theta}W_{n+1},
+\]
+because $c_n<0$ only if $n<R$. If $c'_n\le0$ then $\abs{y_{n+1}}\ge\abs{v_n}$. If $c'_n>0$, then $n+1>-R-1$ and
+$c'_n/\abs{v_n}\le\beta W_{n+1}\le\theta/2$, so that $y_{n+1}<0$ and $\abs{y_{n+1}}\ge(1-\theta/2)\abs{v_n}$. In
+both cases $1/\abs{y_{n+1}}\le W_{n+1}$.
+
+There is a passage with $n\le r$: otherwise $1/\abs{y_r}\le W_r$ and $c_r>\eps g$ give
+$c_r\abs{y_r}>\eps g/W_r>e^{2M}$. Let $n$ be the first one. Then $y_n<0<c_n$, so $q_n=+1$, and
+$v_n=b_n^2/(c_n-a_n^2/\abs{y_n})\ge b_n^2/c_n\ge e^{-2M}/\beta$. Hence $y_{n+1}\ge e^{-2M}/(2\beta)$, that is
+$1/y_{n+1}\le W^+_{n+1}$. From here on $c_n>0$, so there is no further passage while $y_n>0$; and $y_n$ stays
+positive up to $r+1$ with $1/y_n\le W^+_n$, by the same step:
+$1/v_n=a_n^2/(b_n^2y_n)+c_n/b_n^2\le e^{-\theta}W^+_{n+1}$, and when $c'_n<0$ we have
+$\abs{c'_n}/v_n\le\beta W^+_{n+1}\le\theta/2$. After $r$ the pivots stay positive. So $\sum q_n=1$ for every
+admissible $\lambda\in[-g,g]$, and Lemma~\ref{lem:count} gives both claims.
+\end{proof}
+
+\section{Approximate zero modes}\label{sec:modes}
+\begin{lemma}\label{lem:mode}\phantomsection\label{nt:D}
+Let $-\rho<s<x<t<\rho$ and $\ell>0$. Suppose that either $V(x)=\max_{[s,t]}V$ and $V(s),V(t)\le V(x)-\ell$, or
+$V(x)=\min_{[s,t]}V$ and $V(s),V(t)\ge V(x)+\ell$. In the first case let $\psi=(-1)^ne^{V(n)-V(x)}$ on $A_n$, in
+the second $\psi=(-1)^ne^{V(x)-V(n)}/a_n$ on $B_n$, for $s\le n\le t$, and $\psi=0$ elsewhere, and let
+\[
+D=\frac{\norm{(X-x)\psi}}{\norm\psi}.
+\]
+Then $L_\kappa$ has an eigenvalue within $2e^{3M}e^{-\ell}+\kappa D$ of $\kappa x$ in the first case and of
+$-\kappa x$ in the second. In particular $g_\kappa\le\kappa\abs x+2e^{3M}e^{-\ell}+\kappa D$.
+\end{lemma}
+\begin{proof}
+Take the first case. On $B_n$ with $s\le n<t$ we have
+$(H\psi)_{B_n}=a_n\psi_{A_n}+b_n\psi_{A_{n+1}}=0$ by \eqref{defV}, and $H\psi$ vanishes on the $A$ sites. Only
+$B_{s-1}$ and $B_t$ remain, where $\abs{H\psi}$ is at most $e^{M}e^{-\ell}$. Since $J\psi=\psi$, we get
+$(L_\kappa-\kappa x)\psi=H\psi+\kappa(X-x)\psi$, and $\norm\psi\ge1$. So there is an eigenvalue of $L_\kappa$
+within $\sqrt2e^{M}e^{-\ell}+\kappa D$ of $\kappa x$. In the second case $H\psi$ vanishes on $A_n$ for $s<n\le t$
+and on the $B$ sites, the two remaining entries are at most $e^{2M}e^{-\ell}$, $\norm\psi\ge e^{-M}$ and
+$J\psi=-\psi$, so that $(L_\kappa+\kappa x)\psi=H\psi-\kappa(X-x)\psi$. Here $\norm{H\psi}\le\sqrt2e^{2M}e^{-\ell}$ and $\norm\psi\ge e^{-M}$, so there is an eigenvalue of
+$L_\kappa$ within $\sqrt2e^{3M}e^{-\ell}+\kappa D$ of $-\kappa x$. In both cases the bound on $g_\kappa$ follows.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:crit}}\label{sec:crit}
+\phantomsection\label{nt:B}Let $B$ be a standard Brownian motion on the line with $B(0)=0$. A time $m$ is a $1$-maximum of $B$ if there are
+$s<m<t$ with $B(m)=\max_{[s,t]}B$ and $B(s),B(t)\le B(m)-1$; $1$-minima are defined likewise. Maxima and minima
+alternate. By Neveu and Pitman \cite{NP}, see also \cite{Fag}, the $1$-extrema of $B$ form a stationary renewal
+process whose spacings $T$ satisfy $\E e^{-\omega T}=1/\cosh\sqrt{2\omega}$. Let
+$\zeta$ be the distance from $0$ to the nearest one. Since $\E T=1$, the first point after a given time is at
+distance larger than $2x$ with probability $\int_{2x}^\infty\P(T>u)\,du$, so
+$\P(\zeta>x)=\int_{2x}^\infty\P(T>u)\,du$. Here $T$ has the law of the exit time of Brownian motion from
+$(-1,1)$, for which $\P(T>u)=\frac4\pi\sum_{k\ge0}\frac{(-1)^k}{2k+1}e^{-(2k+1)^2\pi^2u/8}$. Integration gives
+\eqref{S}, and integrating once more gives $\E\zeta=\frac{128}{\pi^5}\sum_k(-1)^k(2k+1)^{-5}=5/12$. Let
+$\eta=1$ if the two consecutive $1$-extrema around $0$ are a maximum followed by a minimum, and $\eta=0$
+otherwise. Replacing $B$ by $-B$ keeps $\zeta$ and changes $\eta$ into $1-\eta$. So $\eta$ is a fair coin
+independent of $\zeta$.
+
+\phantomsection\label{nt:h}Put $h_0=\ln(1/\kappa)$. By Donsker's theorem $V(\lfloor th_0^2\rfloor)/h_0$ converges in distribution to
+$B(\sigma^2t)$, locally uniformly. For a sequence of values of $\kappa$ tending to $0$ we realise the hoppings on
+one probability space so that the convergence holds almost surely (Skorokhod) \cite{Billingsley}. It then also holds
+with any $h=h_0(1+o(1))$ in place of $h_0$. We use $h=\ln(1/g)$ with $g=x\kappa h_0^2/\sigma^2$, where $x>0$ is
+fixed. In the variable $u=\sigma^2n/h^2$ the window $\abs n\le R=g/\kappa$ becomes $\abs u\le x(1+o(1))$. We show
+that almost surely, for all small $\kappa$ in the sequence,
+\begin{equation}\label{goal}
+g_\kappa\ge g\ \text{ if }\zeta>x,\qquad g_\kappa<g\ \text{ if }\zeta<x .
+\end{equation}
+This gives $\sigma^2g_\kappa/(\kappa h_0^2)\to\zeta$ almost surely. The constants in $O(\cdot)$ below may depend on
+$M$, $x$, $\eps$ and the path of $B$, not on $\kappa$.
+
+\paragraph{No eigenvalue.} Let $\zeta>x(1+3\eps)$ and \phantomsection\label{nt:mpm}let $m_-<0<m_+$ be the consecutive $1$-extrema around $0$,
+say a minimum and a maximum ($\eta=0$). Almost surely the largest fall $\sup_{m_-\le u\le w\le m_+}(B(u)-B(w))$ is
+smaller than $1$, the rise $B(m_+)-B(m_-)$ exceeds $1$, and $m_-$ and $m_+$ are the only minimizer and maximizer of
+$B$ on $[m_-,m_+]$. Take $p=\lfloor m_-h^2/\sigma^2\rfloor$, $r=\lfloor m_+h^2/\sigma^2\rfloor$,
+\phantomsection\label{nt:Delta}$\Delta=8\ln h$ and $\theta=h^{-4}$. The four facts just listed give, for small $\kappa$,
+\begin{gather*}
+V(n)-V(m)\ge-(h-\Delta)\quad(p\le m\le n\le r),\qquad V(n)-V(p)\ge\Delta\quad(-R-1\le n\le r),\\
+V(r)-V(p)\ge h+\Delta,\qquad V(r)-V(m)\ge\Delta\quad(p\le m\le R+1),
+\end{gather*}
+and also $r-p\le h^3$, $p<-(1+\eps)R$, $r>(1+\eps)R$. Hence $\beta\le2gh^3$ and $e^{\theta(r-p)}\le2$. In $U_n$
+with $-R-1\le n\le r$ the first term is $O(g^{-1}h^{-16})$ and the rest is $\beta$ times a sum of at most $h^3$
+terms, each at most $2e^{2(h-\Delta)}$, so $U_n=O(g^{-1}h^{-10})$ and $\beta U_n=O(h^{-7})$. At $n=r$ the first term
+is $O(g\,h^{-16})$ and the rest is $\beta$ times a sum of size $O(h^3e^{-2\Delta})$, so $U_r=O(g\,h^{-10})$. Lemma~\ref{lem:up} applies for small
+$\kappa$: $L_\kappa$ has no eigenvalue in $(-g,g)$ and $s_\kappa=0$. When $\eta=1$ the same choices give the
+mirror inequalities, $W_n$ and $W_n^+$ are $O(g^{-1}h^{-10})$, $W_r=O(g\,h^{-10})$, and Lemma~\ref{lem:down}
+gives no eigenvalue in $(-g,g)$ and $s_\kappa=-1$.
+
+\paragraph{An eigenvalue.} Let $\zeta<x(1-3\eps)$, and let $m$ be the nearest $1$-extremum, say a maximum, with
+$s_*<m<t_*$ the adjacent $1$-minima. Almost surely $B(m)-B(s_*)$ and $B(m)-B(t_*)$ exceed $1+\eps'$ for some
+$\eps'>0$ and $B$ has its only maximum on $[s_*,t_*]$ at $m$. Let $s=\lfloor s_*h^2/\sigma^2\rfloor$,
+$t=\lfloor t_*h^2/\sigma^2\rfloor$ and let $x_h$ maximize $V$ on $[s,t]$. Then $\sigma^2x_h/h^2\to m$, and for
+small $\kappa$ the hypothesis of Lemma~\ref{lem:mode} holds with $\ell=(1+\eps')h$. \phantomsection\label{nt:delta}Let $\delta>0$. There is
+$\eps''>0$ with $V(n)\le V(x_h)-\eps''h$ for $n\in[s,t]$, $\abs{n-x_h}>\delta h^2$, so these sites carry a
+vanishing part of $\norm{(X-x_h)\psi}^2$, and $D\le2\delta h^2$. Lemma~\ref{lem:mode} gives
+\[
+g_\kappa\le\kappa\abs{x_h}+2e^{3M}g^{1+\eps'}+2\kappa\delta h^2
+\le\frac{\kappa h^2}{\sigma^2}\big(x(1-3\eps)+2\delta\sigma^2+o(1)\big)<g
+\]
+if $\delta$ is small. The case of a minimum is the same. This proves \eqref{goal}. Finally, \eqref{goal} and the
+statements on $s_\kappa$, used with $x$ small, show that $s_\kappa\to-\eta$ almost surely, since $\zeta>0$. \qed
+
+\section{Proof of Theorem~\ref{thm:spec}}\label{sec:spec}
+The pivots are now followed through several stretches of $V$. \phantomsection\label{nt:nu}For real $\lambda$ put
+$\nu=\lambda/\kappa$, so that $c_n=\kappa(n+\nu)$ and $c'_n=\kappa(n+1-\nu)$, and let $\mathcal N(\lambda)$ be the
+number of eigenvalues of $L_\kappa$ below $\lambda$. We use $B$ and the coupling of Appendix~\ref{sec:crit} and write
+$h=h_0$.
+
+\phantomsection\label{nt:ext}Fix $u_0>0$. Almost surely no $1$-extremum of $B$ is at $\pm u_0$. Put
+$R=u_0h^2/\sigma^2$ and $g=\kappa R$. Let $\hat x_1$ be the last $1$-maximum of $B$ below $-u_0$, $\hat w_I$ the first
+$1$-minimum above $u_0$, and
+\[
+\hat x_0<\hat w_0<\hat x_1<\hat w_1<\dots<\hat x_I<\hat w_I<\hat x_{I+1}
+\]
+consecutive $1$-extrema of $B$, maxima $\hat x_j$ and minima $\hat w_j$. Let $x_j$, $1\le j\le I$, be a site maximizing
+$V$ among those with $\sigma^2n/h^2\in[\hat w_{j-1},\hat w_j]$, and $w_j$, $0\le j\le I$, a site minimizing $V$ among
+those with $\sigma^2n/h^2\in[\hat x_j,\hat x_{j+1}]$. Then $\sigma^2x_j/h^2\to\hat x_j$ and
+$\sigma^2w_j/h^2\to\hat w_j$.
+
+\begin{lemma}\label{lem:chain}
+Almost surely, for all small $\kappa$ in the sequence and all admissible $\lambda$ with $\abs{\lambda\mp g}\le\kappa$,
+\begin{equation}\label{chain}
+\mathcal N(\lambda)=2\rho+1+\frac12\sum_{j=1}^I\big(\sgn(w_j+\nu)-\sgn(x_j-\nu)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The uniform convergence of $V$ and the properties of the $1$-extrema of $B$ give numbers $\eps,\delta,\chi>0$,
+\phantomsection\label{nt:chi}depending on the path and on $u_0$, such that for small $\kappa$ the following holds. (a) From end to end of
+$[w_{j-1},x_j]$ the potential rises by at least $(1+\eps)h$, and inside it never falls by more than $(1-\eps)h$; on
+$[x_j,w_j]$ it falls by at least $(1+\eps)h$ and never rises by more than $(1-\eps)h$. (b) The site $x_j$ maximizes
+$V$ on $[w_{j-1},w_j]$, and $V(x_j)-V(n)\ge\chi h$ there if $\abs{n-x_j}\ge\delta h^2$. For $j\ge1$ the site $w_j$
+minimizes $V$ on $[x_j,x_{j+1}]$, on $[x_I,w_I]$ if $j=I$, with $V(n)-V(w_j)\ge\chi h$ if $\abs{n-w_j}\ge\delta h^2$,
+and $V(n)-V(w_j)\le h/2$ for $0\le n-w_j\le\delta h^2+1$. (c) For $\abs{\nu\mp R}\le1$ the sites $x_j$ and $w_j$ with
+$j\ge1$ are at distance at least $3\delta h^2$ from $\nu$ and from $-\nu$, while $x_1<-R-3\delta h^2$ and
+$w_I>R+3\delta h^2$.
+
+We use two forms of \eqref{rec}. If $\abs{c_ny_n}\le a_n^2h^{-4}$, then
+\begin{equation}\label{small}
+y_{n+1}=c'_n+(1+\gamma_n)e^{-2\xi_n}y_n,\qquad\abs{\gamma_n}\le2h^{-4},
+\end{equation}
+and $q_n=0$. \phantomsection\label{nt:f}Put $f_n=1/y_n$. Since $1/v_n=e^{2\xi_n}f_n+c_n/b_n^2$, if $\abs{f_n}\le\kappa^{\eps-1}$ then
+\begin{equation}\label{large}
+f_{n+1}=(1+\gamma_n)\big(e^{2\xi_n}f_n+c_n/b_n^2\big),\qquad\abs{\gamma_n}\le\kappa^{\eps/2}.
+\end{equation}
+Here $q_n\ne0$ exactly when $a_n^2+c_n/f_n<0$, that is, when $a_n^2f_n+c_n$ and $f_n$ have opposite signs. So under
+\eqref{large}
+\begin{equation}\label{half}
+q_n=\tfrac12\big(\sgn f_{n+1}-\sgn f_n\big).
+\end{equation}
+The stretches have $O(h^2)$ sites, so the factors $1+\gamma_n$ along one of them multiply to $1+o(1)$.
+
+If $n\le x_1$ then $c_n<0$ and $c'_n<0$, so by \eqref{rec} and induction from $y_{-\rho}<0$ we have $y_n<0$, $q_n=0$
+and $\abs{y_{n+1}}\le\abs{c'_n}+e^{-2\xi_n}\abs{y_n}$. Here also $\abs{v_n}\le b_n^2/\abs{c_n}$, so that
+$\abs{y_{w_0}}\le2e^{2M}/\kappa$, and (a) gives
+$\abs{y_{x_1}}\le\kappa h^7$, and $\abs{y_{x_1}}\ge\abs{c'_{x_1-1}}\ge\kappa\delta h^2$. Call $x_j$ good if
+$\sgn y_{x_j}=\sgn(x_j-\nu)$ and $\kappa\delta h^2\le\abs{y_{x_j}}\le\kappa h^7$, and call $w_j$ good if
+$\sgn f_{w_j}=\sgn(w_j+\nu)$ and $\kappa\delta e^{-2M}h^2\le\abs{f_{w_j}}\le\kappa h^7$. So $x_1$ is good.
+
+\emph{From a good maximum to the next minimum.} Let $x=x_j$ be good, $w=w_j$, and let $n_*$ be the first site after
+$x$ with $V(x)-V(n)\ge(1-\eps/4)h$. Up to $n_*$ we may use \eqref{small}, which gives by induction
+\[
+y_n=e^{2(V(x)-V(n))}\Big((1+o(1))\,y_x+\sum_{x\le m<n}(1+o(1))\,c'_me^{-2(V(x)-V(m+1))}\Big).
+\]
+The terms with $m-x<\delta h^2$ have the sign of $y_x$, and by (b) the others add up to $o(\kappa)$. Hence
+$\sgn y_n=\sgn(x-\nu)$ and $\kappa\delta h^2/2\le\abs{y_n}e^{-2(V(x)-V(n))}\le2\kappa h^7$. In particular
+$c_ny_n\to0$ faster than any power of $h$, which closes the induction, and $q_n=0$ for $x\le n<n_*$. At $n_*$ we have
+$\abs{f_{n_*}}\le\kappa^{1-\eps/2}$. From $n_*$ to $w$ we use \eqref{large}:
+\[
+f_n=(1+o(1))\,e^{2(V(n)-V(n_*))}f_{n_*}+\sum_{n_*\le m<n}(1+o(1))\,\frac{c_m}{b_m^2}\,e^{2(V(n)-V(m+1))}.
+\]
+By (a) the right side never exceeds $\kappa^{\eps-1}$ in modulus, so \eqref{large} holds up to $w$. At $n=w$ the first
+term is $o(\kappa)$, because $V(n_*)-V(w)\ge\eps h$. In the sum the terms with $w-m<\delta h^2$ have the sign of
+$w+\nu$, and by (b) the others add up to $o(\kappa)$. So $w$ is good, and by \eqref{half}
+\[
+\sum_{x\le n<w}q_n=\tfrac12\big(\sgn(w+\nu)-\sgn(x-\nu)\big).
+\]
+
+\emph{From a good minimum to the next maximum.} Let $w=w_j$ be good with $j<I$, $x=x_{j+1}$, and now let
+$n_*=w+\lceil\delta h^2\rceil$. On $[w,n_*]$ the numbers $c_m$ have the sign of $f_w$ and $V(n)-V(w)\le h/2$,
+so \eqref{large} holds there, $f_n$ keeps that sign, $q_n=0$ and $\abs{f_{n_*}}\ge(1+o(1))e^{2(V(n_*)-V(w))}\abs{f_w}$.
+Since $V(n_*)-V(w)\ge\chi h$, this gives $\abs{y_{n_*}}\le\kappa^{\chi-1}$. From $n_*$ to $x$ we use \eqref{small}:
+\[
+y_n=(1+o(1))\,e^{-2(V(n)-V(n_*))}y_{n_*}+\sum_{n_*\le m<n}(1+o(1))\,c'_me^{-2(V(n)-V(m+1))}.
+\]
+Here the first term is at most $2e^{-2(V(n)-V(w))}/\abs{f_w}$ and $V(n)-V(w)\ge\chi h$, and in the sum
+$V(m+1)-V(n)\le(1-\eps)h+2M$ by (a). So $\abs{c_ny_n}$ is bounded by a positive power of $\kappa$,
+\eqref{small} holds up to $x$ and $q_n=0$. At $n=x$ the first term is $o(\kappa)$, the terms of the sum with $x-m<\delta h^2$ have the sign of
+$x-\nu$ and the others add up to $o(\kappa)$. So $x$ is good.
+
+By induction all $x_j$ and $w_j$ are good. Since $\sgn f_{w_I}=1$ and $c_n,c'_n>0$ for $n\ge w_I$, the later pivots
+are positive and $q_n=0$. Lemma~\ref{lem:count} gives \eqref{chain}.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:spec}.} Take admissible $\lambda$ within $\kappa$ of $g$ and of $-g$. By
+\eqref{chain} and (c), for small $\kappa$ the number of eigenvalues between them is the number of the sites
+$x_1,\ldots,x_I$ and $w_1,\ldots,w_I$ that lie in $(-R,R)$, which is the number of $1$-extrema of $B$ in
+$(-u_0,u_0)$, that is, the number of points of $\Pi$ in this interval. On the other hand, let $\hat x_j$ be one of the
+maxima in the interval and apply Lemma~\ref{lem:mode} with $s=w_{j-1}$, $t=w_j$ and $\ell=(1+\eps)h$. As in
+Appendix~\ref{sec:crit}, $D\le2\delta h^2$ for every small $\delta$, so there is an eigenvalue $\lambda$ with
+$\sigma^2\lambda/(\kappa h^2)\to\hat x_j$. For a minimum $\hat w_j$ take $s=x_j$, $t=x_{j+1}$; the eigenvalue then
+satisfies $\sigma^2\lambda/(\kappa h^2)\to-\hat w_j$. Almost surely the points of $\Pi$ are distinct, the spacings of
+the $1$-extrema having a density. So each point of $\Pi$ in
+$(-u_0,u_0)$ is the limit of exactly one eigenvalue, and no other eigenvalue lies there, almost surely. This holds for a
+sequence of values of $u_0$ tending to infinity, which is the claimed convergence. \qed
+
+\section{Proof of Theorem~\ref{thm:griff}}\label{sec:griff}
+\phantomsection\label{nt:d}Let $\E\xi_0<0$, $d=-\E\xi_0$ and $\alpha=1/(1+2\mu)$. Constants in $O(\cdot)$ do not
+depend on $\kappa$.
+
+\paragraph{Lower bound.} Let $\alpha<\alpha'<1$, $g=\kappa^{\alpha'}$, $h=\ln(1/g)$, $\theta=1/h$, and
+$p=-\lceil2R\rceil$, $r=\lceil2R\rceil$, where $R=g/\kappa\to\infty$. Then $\beta\le4g$ for small $\kappa$. Take
+\phantomsection\label{nt:events}$\tau>0$ small and $K$ large and consider the events
+\begin{align*}
+E_1&=\{V(n)-V(m)+\tfrac\theta2(n-m)\le(1-\tau)h\ \text{ for all }p\le m\le n\le r\},\\
+E_2&=\{V(n)-V(m)\le-\tfrac d2(n-m)\ \text{ for all }p\le m\le n\le r,\ n-m\ge Kh\}.
+\end{align*}
+Both have probability tending to $1$. For $E_1$, \phantomsection\label{nt:mutheta}let $\mu_\theta$ be the positive root of
+$\E e^{2\mu_\theta(\xi_0+\theta/2)}=1$, so that $\mu_\theta\to\mu$. The exponential martingale gives
+$\P(\sup_{n\ge m}[V(n)-V(m)+\theta(n-m)/2]>y)\le e^{-2\mu_\theta y}$, and summing over $m$ bounds the
+probability of the complement by $(r-p+1)\,g^{2\mu_\theta(1-\tau)}=O(\kappa^{\alpha'(1+2\mu_\theta(1-\tau))-1})$.
+The exponent is positive for small $\tau$ and $\kappa$, since $\alpha'(1+2\mu)>1$. For $E_2$, Hoeffding's
+inequality and $\abs{\xi_0}\le2M$ give a probability of at most $e^{-d^2k/(32M^2)}$ that $k$ consecutive
+increments of $V$ sum to more than $-dk/2$; there are $O(R)$ starting points, and $K$ is large.
+
+On $E_1\cap E_2$, in the sum defining $W_n$ for $-R-1\le n\le r$ the terms with $n-m<Kh$ are at most
+$e\,g^{-2(1-\tau)}$ and the others decay like $e^{-d(n-m)/2}$. The first term of $W_n$ is at most
+$e^{-d(n-p)/2}/(\eps g)$ with $n-p\ge R-2$, which is negligible. Hence $W_n$ and $W_n^+$ are
+$O(h\,g^{-1+2\tau})$, and $\beta W_n,\beta W^+_n=O(h\,g^{2\tau})$ are smaller than $\theta/2$. In $W_r$ all
+terms have $r-m\ge R-1$, so $W_r$ is smaller than any power of $g$. Lemma~\ref{lem:down}, with $\eps=1/2$, shows
+that $g_\kappa\ge g$ and $s_\kappa=-1$.
+
+\paragraph{Upper bound.} Let $0<\alpha'<\alpha$, $g=\kappa^{\alpha'}$, $h=\ln(1/g)$, $R=g/\kappa$,
+\phantomsection\label{nt:N}$N=\lceil Kh\rceil$, and cut $[0,R/4]$ into blocks of length $N$. Let
+$\Lambda(\lambda)=\ln\E e^{\lambda\xi_0}$ and $d_*=\Lambda'(2\mu)>0$, and let $\tau>0$. By Cram\'er's theorem
+\cite{DZ}, applied to $k=\lceil(1+\tau)h/d_*\rceil$ steps, the rate at the slope $d_*$ is
+$2\mu d_*-\Lambda(2\mu)=2\mu d_*$, so $V$ rises by at least $(1+\tau)h$ over the first $k$ cells of a block with
+probability at least $g^{2\mu(1+2\tau)}$ when $\kappa$ is small. Take $K$ larger than both $(1+\tau)/d_*+1$ and
+$2(1+\tau)/d$, and large enough for $E_2$. This gives $u<w$ in the block with $V(w)-V(u)\ge(1+\tau)h$. The blocks are independent and their number is of order $R/h$, while $R\,g^{2\mu(1+2\tau)}/h\to\infty$ for small $\tau$,
+because $\alpha'(1+2\mu)<1$. So with probability tending to $1$ some block has such a pair. Let $s=u$,
+$t=w+N$ and let $x$ maximize $V$ on $[s,t]$. Then $V(x)\ge V(u)+(1+\tau)h$, and on the event $E_2$, taken for
+this range of $n$, $V(t)\le V(w)-dN/2\le V(x)-(1+\tau)h$. Here $D\le t-s\le3N$ and $0\le x\le R/2$. By
+Lemma~\ref{lem:mode},
+\[
+g_\kappa\le\kappa R/2+2e^{3M}g^{1+\tau}+3\kappa N<g .
+\]
+The case $\E\xi_0>0$ is the same, with Lemma~\ref{lem:up} in the lower bound and minima of $V$ in the upper bound.
+\qed
+
+\input{biblio}
+\input{notation}
+\end{document}

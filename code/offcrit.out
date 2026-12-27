@@ -1,0 +1,10 @@
+m=0.3 mu=0.4625 predicted exponent 0.5195
+kappa=1e-03 R=365 samples=60 median gap 2.2057e-02 quartiles 1.482e-02 3.678e-02 half-signature -1 in 0.97
+kappa=1e-04 R=701 samples=60 median gap 9.2007e-03 quartiles 4.779e-03 1.306e-02 half-signature -1 in 1.00 local exponent 0.380
+kappa=1e-05 R=1716 samples=60 median gap 2.5728e-03 quartiles 1.565e-03 3.193e-03 half-signature -1 in 1.00 local exponent 0.553
+kappa=1e-06 R=4784 samples=40 median gap 9.3282e-04 quartiles 7.271e-04 1.361e-03 half-signature -1 in 1.00 local exponent 0.441
+m=0.6 mu=1.0100 predicted exponent 0.3311
+kappa=1e-03 R=809 samples=60 median gap 8.0510e-02 quartiles 5.400e-02 1.048e-01 half-signature -1 in 1.00
+kappa=1e-04 R=3042 samples=60 median gap 4.0427e-02 quartiles 3.141e-02 5.362e-02 half-signature -1 in 1.00 local exponent 0.299
+kappa=1e-05 R=13459 samples=60 median gap 1.6632e-02 quartiles 1.336e-02 2.129e-02 half-signature -1 in 1.00 local exponent 0.386
+kappa=1e-06 R=62057 samples=40 median gap 7.9658e-03 quartiles 6.447e-03 9.797e-03 half-signature -1 in 1.00 local exponent 0.320

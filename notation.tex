@@ -1,0 +1,49 @@
+\clearpage
+\section*{Table of notation}\label{app:notation}
+{\small\renewcommand{\arraystretch}{1.32}\linespread{1.25}\selectfont
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Used in section & Defined in\\
+\midrule
+\endhead
+$a_n$, $b_n$ & hopping inside cell $n$, hopping from cell $n$ to cell $n+1$ & \ref{sec:intro}, \ref{sec:model}, \ref{sec:idea}, \ref{sec:num}, \ref{sec:pivots}, \ref{sec:modes}, \ref{sec:spec} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+$A_n$, $B_n$ & the two sites of cell $n$ & \ref{sec:intro}, \ref{sec:model}, \ref{sec:pivots}, \ref{sec:modes} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+$\rho$ & radius of the chain, in cells & \ref{sec:model}, \ref{sec:num}, \ref{sec:pivots}, \ref{sec:modes}, \ref{sec:spec} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+$H$, $J$, $X$ & Jacobi matrix of the chain, chiral sign, cell position & \ref{sec:model}, \ref{sec:num}, \ref{sec:modes}, \ref{sec:crit} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+$\kappa$ & weight of the position term & \ref{sec:intro}, \ref{sec:model}, \ref{sec:idea}, \ref{sec:num}, \ref{sec:open}, \ref{sec:pivots}, \ref{sec:modes}, \ref{sec:crit}, \ref{sec:spec}, \ref{sec:griff} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+$L_\kappa$ & spectral localizer $H+\kappa XJ$ & \ref{sec:intro}, \ref{sec:model}, \ref{sec:idea}, \ref{sec:num}, \ref{sec:open}, \ref{sec:pivots}, \ref{sec:modes}, \ref{sec:crit}, \ref{sec:spec} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+$g_\kappa$, $s_\kappa$ & gap and half-signature of $L_\kappa$ & \ref{sec:intro}, \ref{sec:model}, \ref{sec:idea}, \ref{sec:num}, \ref{sec:open}, \ref{sec:pivots}, \ref{sec:modes}, \ref{sec:crit}, \ref{sec:griff} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+$M$ & bound on the hoppings, $e^{-M}\le a_n,b_n\le e^M$ & \ref{sec:model}, \ref{sec:pivots}, \ref{sec:modes}, \ref{sec:crit}, \ref{sec:spec}, \ref{sec:griff} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:M]{p.~\pageref*{nt:M}}}\\
+$V$, $\xi_n$ & potential with steps $V(n+1)-V(n)=\xi_n=\ln a_n-\ln b_n$ and $V(0)=0$ & \ref{sec:intro}, \ref{sec:model}, \ref{sec:idea}, \ref{sec:num}, \ref{sec:open}, \ref{sec:pivots}, \ref{sec:modes}, \ref{sec:crit}, \ref{sec:spec}, \ref{sec:griff} & \mbox{\hyperref[sec:intro]{Sec.~\ref*{sec:intro}}, \hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
+$\sigma^2$ & variance of $\xi_0$ at the transition & \ref{sec:model}, \ref{sec:num}, \ref{sec:open}, \ref{sec:crit}, \ref{sec:spec} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:crit]{p.~\pageref*{nt:crit}}}\\
+$\zeta$, $\eta$ & limit of the rescaled gap, limit of $-s_\kappa$ & \ref{sec:model}, \ref{sec:num}, \ref{sec:crit} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:crit]{p.~\pageref*{nt:crit}}}\\
+$X_\kappa$ & gap rescaled by its own logarithm, $\sigma^2g_\kappa/(\kappa\ln^2g_\kappa)$ & \ref{sec:num} & \mbox{\hyperref[sec:num]{Sec.~\ref*{sec:num}}, \hyperref[nt:X]{p.~\pageref*{nt:X}}}\\
+$S$ & tail $\P(\zeta>x)$ of the limit law & \ref{sec:model}, \ref{sec:num}, \ref{sec:open} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:crit]{p.~\pageref*{nt:crit}}}\\
+$\mu$ & positive root of $\E e^{\pm2\mu\xi_0}=1$ & \ref{sec:model}, \ref{sec:num}, \ref{sec:open}, \ref{sec:griff} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:griff]{p.~\pageref*{nt:griff}}}\\
+$z$ & dynamical exponent $1/(2\mu)$ of the Griffiths phase & \ref{sec:intro}, \ref{sec:model}, \ref{sec:open} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:z]{p.~\pageref*{nt:z}}}\\
+$\lambda$ & real spectral parameter & \ref{sec:intro}, \ref{sec:model}, \ref{sec:idea}, \ref{sec:num}, \ref{sec:pivots}, \ref{sec:spec}, \ref{sec:griff} & \mbox{\hyperref[sec:pivots]{App.~\ref*{sec:pivots}}, \hyperref[nt:y]{p.~\pageref*{nt:y}}}\\
+$y_n$, $e_n$, $v_n$ & pivots on $A_n$ and $B_n$, and the term $b_n^2y_n/(a_n^2+c_ny_n)$ & \ref{sec:idea}, \ref{sec:num}, \ref{sec:pivots}, \ref{sec:spec} & \mbox{\hyperref[sec:pivots]{App.~\ref*{sec:pivots}}, \hyperref[nt:y]{p.~\pageref*{nt:y}}}\\
+$c_n$, $c'_n$ & shifted position weights $\kappa n+\lambda$ and $\kappa(n+1)-\lambda$ & \ref{sec:pivots}, \ref{sec:spec} & \mbox{\hyperref[sec:pivots]{App.~\ref*{sec:pivots}}, \hyperref[nt:y]{p.~\pageref*{nt:y}}}\\
+$q_n$ & contribution of cell $n$ to the eigenvalue count & \ref{sec:pivots}, \ref{sec:spec} & \mbox{\hyperref[sec:pivots]{App.~\ref*{sec:pivots}}, \hyperref[nt:q]{p.~\pageref*{nt:q}}}\\
+$g$, $R$ & level, and the cell number $g/\kappa$ that goes with it & \ref{sec:intro}, \ref{sec:model}, \ref{sec:idea}, \ref{sec:num}, \ref{sec:open}, \ref{sec:pivots}, \ref{sec:crit}, \ref{sec:spec}, \ref{sec:griff} & \mbox{\hyperref[sec:pivots]{App.~\ref*{sec:pivots}}, \hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$p$, $r$, $\eps$, $\theta$, $\beta$ & ends of the stretch, margin, weight, bound on $\abs{c_n}$ there & \ref{sec:pivots}, \ref{sec:crit}, \ref{sec:spec}, \ref{sec:griff} & \mbox{\hyperref[sec:pivots]{App.~\ref*{sec:pivots}}, \hyperref[nt:stretch]{p.~\pageref*{nt:stretch}}}\\
+$U_n$ & bound on $\abs{y_n}$ on a rising stretch & \ref{sec:pivots}, \ref{sec:crit} & \mbox{\hyperref[sec:pivots]{App.~\ref*{sec:pivots}}, \hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+$W_n$, $W^+_n$ & bounds on $1/\abs{y_n}$ before and after the passage & \ref{sec:pivots}, \ref{sec:crit}, \ref{sec:griff} & \mbox{\hyperref[sec:pivots]{App.~\ref*{sec:pivots}}, \hyperref[nt:W]{p.~\pageref*{nt:W}}}\\
+$\psi$, $\ell$, $D$ & approximate zero mode, depth of the extremum, width of $\psi$ & \ref{sec:num}, \ref{sec:modes}, \ref{sec:crit}, \ref{sec:spec}, \ref{sec:griff} & \mbox{\hyperref[sec:modes]{App.~\ref*{sec:modes}}, \hyperref[nt:D]{p.~\pageref*{nt:D}}}\\
+$B$ & standard Brownian motion on the line with $B(0)=0$ & \ref{sec:model}, \ref{sec:crit}, \ref{sec:spec} & \mbox{\hyperref[sec:crit]{App.~\ref*{sec:crit}}, \hyperref[nt:B]{p.~\pageref*{nt:B}}}\\
+$\Pi$ & positions of the $1$-maxima of $B$ and negated positions of its $1$-minima & \ref{sec:model}, \ref{sec:spec} & \mbox{\hyperref[sec:model]{Sec.~\ref*{sec:model}}, \hyperref[nt:Pi]{p.~\pageref*{nt:Pi}}}\\
+$\delta$ & small distance around an extremum, in units of $h^2$ & \ref{sec:crit}, \ref{sec:spec} & \mbox{\hyperref[sec:crit]{App.~\ref*{sec:crit}}, \hyperref[nt:delta]{p.~\pageref*{nt:delta}}}\\
+$\nu$, $\mathcal N(\lambda)$ & $\lambda/\kappa$, and the number of eigenvalues below $\lambda$ & \ref{sec:spec} & \mbox{\hyperref[sec:spec]{App.~\ref*{sec:spec}}, \hyperref[nt:nu]{p.~\pageref*{nt:nu}}}\\
+$\hat x_j$, $\hat w_j$, $x_j$, $w_j$ & consecutive $1$-maxima and $1$-minima of $B$, and the sites of $V$ that go with them & \ref{sec:crit}, \ref{sec:spec} & \mbox{\hyperref[sec:spec]{App.~\ref*{sec:spec}}, \hyperref[nt:ext]{p.~\pageref*{nt:ext}}}\\
+$u_0$, $I$ & half-width of the window on the scale of $B$, number of maxima taken & \ref{sec:spec} & \mbox{\hyperref[sec:spec]{App.~\ref*{sec:spec}}, \hyperref[nt:ext]{p.~\pageref*{nt:ext}}}\\
+$\chi$ & margin in the potential away from an extremum & \ref{sec:spec} & \mbox{\hyperref[sec:spec]{App.~\ref*{sec:spec}}, \hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$f_n$, $\gamma_n$ & reciprocal pivot $1/y_n$, relative error in one step & \ref{sec:spec} & \mbox{\hyperref[sec:spec]{App.~\ref*{sec:spec}}, \hyperref[nt:f]{p.~\pageref*{nt:f}}}\\
+$m_-$, $m_+$ & the two $1$-extrema of $B$ around $0$ & \ref{sec:crit} & \mbox{\hyperref[sec:crit]{App.~\ref*{sec:crit}}, \hyperref[nt:mpm]{p.~\pageref*{nt:mpm}}}\\
+$h_0$, $h$ & logarithmic scales $\ln(1/\kappa)$ and $\ln(1/g)$ & \ref{sec:intro}, \ref{sec:idea}, \ref{sec:num}, \ref{sec:open}, \ref{sec:crit}, \ref{sec:spec}, \ref{sec:griff} & \mbox{\hyperref[sec:crit]{App.~\ref*{sec:crit}}, \hyperref[nt:h]{p.~\pageref*{nt:h}}}\\
+$\Delta$ & the margin $8\ln h$ & \ref{sec:crit} & \mbox{\hyperref[sec:crit]{App.~\ref*{sec:crit}}, \hyperref[nt:Delta]{p.~\pageref*{nt:Delta}}}\\
+$d$, $\alpha$ & size of the drift $-\E\xi_0$, and the exponent $1/(1+2\mu)$ & \ref{sec:griff} & \mbox{\hyperref[sec:griff]{App.~\ref*{sec:griff}}, \hyperref[nt:d]{p.~\pageref*{nt:d}}}\\
+$\mu_\theta$ & positive root of $\E e^{2\mu_\theta(\xi_0+\theta/2)}=1$ & \ref{sec:griff} & \mbox{\hyperref[sec:griff]{App.~\ref*{sec:griff}}, \hyperref[nt:mutheta]{p.~\pageref*{nt:mutheta}}}\\
+$E_1$, $E_2$, $\tau$, $K$ & two events, the margin in them, and the constant in the block length & \ref{sec:griff} & \mbox{\hyperref[sec:griff]{App.~\ref*{sec:griff}}, \hyperref[nt:events]{p.~\pageref*{nt:events}}}\\
+$N$ & block length $\lceil Kh\rceil$ & \ref{sec:model}, \ref{sec:griff} & \mbox{\hyperref[sec:griff]{App.~\ref*{sec:griff}}, \hyperref[nt:N]{p.~\pageref*{nt:N}}}\\
+\bottomrule
+\end{longtable}}

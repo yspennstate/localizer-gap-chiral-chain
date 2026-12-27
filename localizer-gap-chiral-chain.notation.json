@@ -1,0 +1,603 @@
+{
+  "labels": {
+    "nt:B": [
+      "C",
+      "14",
+      "section*.23"
+    ],
+    "nt:D": [
+      "7",
+      "13",
+      "section*.22"
+    ],
+    "nt:Delta": [
+      "C",
+      "14",
+      "section*.27"
+    ],
+    "nt:L": [
+      "2",
+      "2",
+      "section*.3"
+    ],
+    "nt:M": [
+      "2",
+      "3",
+      "section*.4"
+    ],
+    "nt:N": [
+      "E",
+      "17",
+      "section*.40"
+    ],
+    "nt:Pi": [
+      "2",
+      "3",
+      "section*.6"
+    ],
+    "nt:R": [
+      "A",
+      "12",
+      "section*.19"
+    ],
+    "nt:U": [
+      "5",
+      "12",
+      "section*.20"
+    ],
+    "nt:V": [
+      "1",
+      "2",
+      "section*.1"
+    ],
+    "nt:W": [
+      "6",
+      "13",
+      "section*.21"
+    ],
+    "nt:X": [
+      "4.3",
+      "6",
+      "section*.9"
+    ],
+    "nt:chi": [
+      "D",
+      "15",
+      "section*.32"
+    ],
+    "nt:crit": [
+      "1",
+      "3",
+      "section*.5"
+    ],
+    "nt:d": [
+      "E",
+      "17",
+      "section*.35"
+    ],
+    "nt:delta": [
+      "C",
+      "15",
+      "section*.29"
+    ],
+    "nt:events": [
+      "E",
+      "17",
+      "section*.37"
+    ],
+    "nt:ext": [
+      "D",
+      "15",
+      "section*.31"
+    ],
+    "nt:f": [
+      "D",
+      "16",
+      "section*.33"
+    ],
+    "nt:griff": [
+      "3",
+      "3",
+      "section*.7"
+    ],
+    "nt:h": [
+      "C",
+      "14",
+      "section*.24"
+    ],
+    "nt:mpm": [
+      "C",
+      "14",
+      "section*.26"
+    ],
+    "nt:mutheta": [
+      "E",
+      "17",
+      "section*.38"
+    ],
+    "nt:nu": [
+      "D",
+      "15",
+      "section*.30"
+    ],
+    "nt:q": [
+      "4",
+      "12",
+      "section*.17"
+    ],
+    "nt:rho": [
+      "2",
+      "2",
+      "section*.2"
+    ],
+    "nt:stretch": [
+      "A",
+      "12",
+      "section*.18"
+    ],
+    "nt:y": [
+      "A",
+      "12",
+      "section*.16"
+    ],
+    "nt:z": [
+      "2",
+      "3",
+      "section*.8"
+    ],
+    "sec:crit": [
+      "C",
+      "14",
+      "appendix.C"
+    ],
+    "sec:griff": [
+      "E",
+      "17",
+      "appendix.E"
+    ],
+    "sec:idea": [
+      "3",
+      "3",
+      "section.3"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:model": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "sec:modes": [
+      "B",
+      "13",
+      "appendix.B"
+    ],
+    "sec:num": [
+      "4",
+      "4",
+      "section.4"
+    ],
+    "sec:open": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:pivots": [
+      "A",
+      "12",
+      "appendix.A"
+    ],
+    "sec:spec": [
+      "D",
+      "15",
+      "appendix.D"
+    ]
+  },
+  "pdf": "53c255715c6137e8c045a94f663c6ec0992d00be878493a2092fc51df7994207",
+  "review": {
+    "items": {
+      "64:L@sec:pivots": {
+        "reason": "the localizer of the row, written inside a factorisation",
+        "row": 6
+      },
+      "64:\\E@sec:griff": {
+        "reason": "the expectation, a standard symbol in probability",
+        "row": 0
+      },
+      "64:\\Lambda@sec:griff": {
+        "reason": "log moment generating function used inside one proof",
+        "row": 0
+      },
+      "64:\\abs@sec:pivots": {
+        "reason": "absolute value bars, standard notation",
+        "row": 0
+      },
+      "64:s@sec:crit": {
+        "reason": "local quantity used inside one proof or formula",
+        "row": 0
+      },
+      "64:s@sec:griff": {
+        "reason": "local quantity used inside one proof or formula",
+        "row": 0
+      },
+      "64:u@sec:spec": {
+        "reason": "local quantity used inside one proof or formula",
+        "row": 0
+      },
+      "64:w@sec:spec": {
+        "reason": "local quantity used inside one proof or formula",
+        "row": 0
+      },
+      "64:x@sec:griff": {
+        "reason": "local quantity used inside one proof or formula",
+        "row": 0
+      },
+      "64:x@sec:spec": {
+        "reason": "local quantity used inside one proof or formula",
+        "row": 0
+      },
+      "64:y@sec:pivots": {
+        "reason": "the pivots of the row, used in a proof step",
+        "row": 17
+      },
+      "66:\\hatx_1@sec:spec": {
+        "reason": "the first of the maxima listed in the row",
+        "row": 29
+      },
+      "66:x_h@sec:crit": {
+        "reason": "site of one extremum of the potential, as in the row",
+        "row": 29
+      },
+      "70:A": {
+        "reason": "the set of first sites of the cells, named in the row",
+        "row": 2
+      },
+      "70:A_{n+1}": {
+        "reason": "the first site of the next cell, same notation as the row",
+        "row": 2
+      },
+      "70:E": {
+        "reason": "half width of a numerical energy window",
+        "row": 0
+      },
+      "70:G": {
+        "reason": "the triangular factor of one matrix identity inside a proof",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "big O notation, standard in mathematical analysis",
+        "row": 0
+      },
+      "70:T": {
+        "reason": "spacing variable of the renewal process in one proof",
+        "row": 0
+      },
+      "70:U_r": {
+        "reason": "the bound of the row at one particular cell",
+        "row": 22
+      },
+      "70:W_r": {
+        "reason": "the bound of the row at one particular cell",
+        "row": 23
+      },
+      "70:W_{n+1}": {
+        "reason": "the bound of the row at the next cell",
+        "row": 23
+      },
+      "70:\\Lambda'": {
+        "reason": "derivative of the log moment generating function in one proof",
+        "row": 0
+      },
+      "70:\\P": {
+        "reason": "the probability measure, a standard symbol in probability",
+        "row": 0
+      },
+      "70:\\Z": {
+        "reason": "standard symbol with its usual meaning in mathematics",
+        "row": 0
+      },
+      "70:\\alpha'": {
+        "reason": "an exponent chosen next to the alpha of the row",
+        "row": 36
+      },
+      "70:\\eps'": {
+        "reason": "a second small number used inside one proof",
+        "row": 0
+      },
+      "70:\\eps''": {
+        "reason": "a third small number used inside one proof",
+        "row": 0
+      },
+      "70:\\hatw_I": {
+        "reason": "the last of the minima listed in the row",
+        "row": 29
+      },
+      "70:\\kappa^{\\alpha'}": {
+        "reason": "a power of the weight listed in the row",
+        "row": 5
+      },
+      "70:\\kappa^{\\eps-1}": {
+        "reason": "a power of the weight listed in the row",
+        "row": 5
+      },
+      "70:\\kappa^{z/(z+1)}": {
+        "reason": "a power of the weight by the exponent in the row for z",
+        "row": 5
+      },
+      "70:\\mathbbC^{2(2\\rho+1)}": {
+        "reason": "the underlying complex vector space, standard notation",
+        "row": 0
+      },
+      "70:\\mathbbN": {
+        "reason": "standard symbol with its usual meaning in mathematics",
+        "row": 0
+      },
+      "70:\\mathbbR": {
+        "reason": "the real line, a standard symbol in mathematics",
+        "row": 0
+      },
+      "70:\\mathrm{diag}": {
+        "reason": "standard symbol with its usual meaning in mathematics",
+        "row": 0
+      },
+      "70:\\mathrm{spec}": {
+        "reason": "standard symbol with its usual meaning in mathematics",
+        "row": 0
+      },
+      "70:\\norm": {
+        "reason": "norm bars, a standard symbol in mathematics",
+        "row": 0
+      },
+      "70:\\omega": {
+        "reason": "Laplace variable used in one formula of one proof",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "the number pi in an explicit series formula",
+        "row": 0
+      },
+      "70:\\pi^3": {
+        "reason": "the number pi cubed in an explicit series",
+        "row": 0
+      },
+      "70:\\pi^5": {
+        "reason": "the number pi to the fifth in an explicit constant",
+        "row": 0
+      },
+      "70:\\psi_n": {
+        "reason": "components of the approximate zero mode in the row",
+        "row": 24
+      },
+      "70:\\sgn": {
+        "reason": "the sign function, a standard symbol in mathematics",
+        "row": 0
+      },
+      "70:\\sig": {
+        "reason": "the signature of a Hermitian matrix, standard notation",
+        "row": 0
+      },
+      "70:\\xi_0": {
+        "reason": "one step of the potential, the variable in the row for xi",
+        "row": 9
+      },
+      "70:a": {
+        "reason": "the hopping a without its cell index, used informally",
+        "row": 1
+      },
+      "70:a_n^2": {
+        "reason": "square of a hopping in the row",
+        "row": 1
+      },
+      "70:b": {
+        "reason": "the hopping b without its cell index, used informally",
+        "row": 1
+      },
+      "70:b_n^2": {
+        "reason": "square of a hopping in the row",
+        "row": 1
+      },
+      "70:c'_m": {
+        "reason": "the weight of the row at a summed cell",
+        "row": 18
+      },
+      "70:c_m": {
+        "reason": "the weight of the row at a summed cell",
+        "row": 18
+      },
+      "70:c_r": {
+        "reason": "the weight of the row at one particular cell",
+        "row": 18
+      },
+      "70:e^M": {
+        "reason": "the upper bound on the hoppings given in the row for M",
+        "row": 8
+      },
+      "70:e^\\theta": {
+        "reason": "exponential of the weight theta listed in the row",
+        "row": 21
+      },
+      "70:e^{-2M}": {
+        "reason": "exponential of the hopping bound in the row for M",
+        "row": 8
+      },
+      "70:e^{-2V(n)}": {
+        "reason": "exponential of the potential in the row",
+        "row": 9
+      },
+      "70:e^{-2\\xi_n}": {
+        "reason": "exponential of one potential step from the row",
+        "row": 9
+      },
+      "70:e^{-M}": {
+        "reason": "the lower bound on the hoppings given in the row for M",
+        "row": 8
+      },
+      "70:e^{-\\ell}": {
+        "reason": "exponential of the depth listed in the row",
+        "row": 24
+      },
+      "70:e^{-\\theta}": {
+        "reason": "exponential of the weight theta listed in the row",
+        "row": 21
+      },
+      "70:e^{2M}": {
+        "reason": "exponential of the hopping bound in the row for M",
+        "row": 8
+      },
+      "70:e^{2V}": {
+        "reason": "exponential of the potential listed in the row",
+        "row": 9
+      },
+      "70:e^{2\\xi_n}": {
+        "reason": "exponential of one potential step from the row",
+        "row": 9
+      },
+      "70:e^{3M}": {
+        "reason": "exponential of the hopping bound in the row for M",
+        "row": 8
+      },
+      "70:e^{\\theta(n-m+1)+2(V(n)-V(m))}": {
+        "reason": "an explicit exponential factor inside one formula",
+        "row": 0
+      },
+      "70:f_w": {
+        "reason": "the reciprocal pivot of the row at one cell",
+        "row": 32
+      },
+      "70:f_{n+1}": {
+        "reason": "the next reciprocal pivot, same notation as row",
+        "row": 32
+      },
+      "70:f_{n_*}": {
+        "reason": "the reciprocal pivot of the row at one cell",
+        "row": 32
+      },
+      "70:f_{w_j}": {
+        "reason": "the reciprocal pivot of the row at one cell",
+        "row": 32
+      },
+      "70:g^{-1}": {
+        "reason": "a power of the level listed in the row",
+        "row": 20
+      },
+      "70:g^{2\\mu(1+2\\tau)}": {
+        "reason": "a power of the level listed in the row",
+        "row": 20
+      },
+      "70:h^2": {
+        "reason": "square of the logarithmic scale listed in the row",
+        "row": 34
+      },
+      "70:h^3": {
+        "reason": "power of the logarithmic scale listed in the row",
+        "row": 34
+      },
+      "70:h^7": {
+        "reason": "power of the logarithmic scale listed in the row",
+        "row": 34
+      },
+      "70:h^{-10}": {
+        "reason": "power of the logarithmic scale listed in the row",
+        "row": 34
+      },
+      "70:h^{-16}": {
+        "reason": "power of the logarithmic scale listed in the row",
+        "row": 34
+      },
+      "70:h^{-4}": {
+        "reason": "power of the logarithmic scale listed in the row",
+        "row": 34
+      },
+      "70:h_0^2": {
+        "reason": "square of the logarithmic scale listed in the row",
+        "row": 34
+      },
+      "70:j": {
+        "reason": "index running over the extrema inside one proof",
+        "row": 0
+      },
+      "70:k": {
+        "reason": "summation index of an explicit series",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "little o notation, standard in mathematical analysis",
+        "row": 0
+      },
+      "70:t": {
+        "reason": "a time variable or end point used inside one proof",
+        "row": 34
+      },
+      "70:u'_n": {
+        "reason": "auxiliary random variable of one numerical model",
+        "row": 0
+      },
+      "70:u_n": {
+        "reason": "auxiliary random variable of one numerical model",
+        "row": 0
+      },
+      "70:v_{p-1}": {
+        "reason": "the term v of the row at one particular cell",
+        "row": 17
+      },
+      "70:w_I": {
+        "reason": "site of the last minimum in the row",
+        "row": 29
+      },
+      "70:w_{j-1}": {
+        "reason": "site of a minimum listed in the row",
+        "row": 29
+      },
+      "70:x_0": {
+        "reason": "position of an extremum in one numerical check",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "site of the first maximum in the row",
+        "row": 29
+      },
+      "70:x_I": {
+        "reason": "site of the last maximum in the row",
+        "row": 29
+      },
+      "70:x_{j+1}": {
+        "reason": "site of a maximum listed in the row",
+        "row": 29
+      },
+      "70:y_r": {
+        "reason": "the pivot of the row at one particular cell",
+        "row": 17
+      },
+      "70:y_x": {
+        "reason": "the pivot of the row at one particular cell",
+        "row": 17
+      },
+      "70:y_{-\\rho}": {
+        "reason": "the first pivot, same notation as the row",
+        "row": 17
+      },
+      "70:y_{n+1}": {
+        "reason": "the next pivot, same notation as the row",
+        "row": 17
+      },
+      "70:y_{n_*}": {
+        "reason": "the pivot of the row at one particular cell",
+        "row": 17
+      },
+      "70:y_{x_1}": {
+        "reason": "the pivot of the row at one particular cell",
+        "row": 17
+      },
+      "70:y_{x_j}": {
+        "reason": "the pivot of the row at one particular cell",
+        "row": 17
+      }
+    },
+    "source": "b26bc0615de00cf22b7b7d438575b36abbad7ff2353ac73043ed9c7cc95d518c"
+  },
+  "source": "b26bc0615de00cf22b7b7d438575b36abbad7ff2353ac73043ed9c7cc95d518c",
+  "version": "1.0"
+}

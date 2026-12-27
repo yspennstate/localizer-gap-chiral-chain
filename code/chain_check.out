@@ -1,0 +1,5 @@
+python chain_check.py 130      (26 December 2026; a_n, b_n = exp(uniform[-1/2,1/2]); 130 s per kappa)
+kappa=1e-08: 200 chains; formula exact at 3 lambdas 38 (0.19); window count equal 0.20, within one 0.25; stable-depth chains 9/15
+kappa=1e-16: 200 chains; formula exact at 3 lambdas 131 (0.66); window count equal 0.66, within one 0.70; stable-depth chains 34/34
+kappa=1e-32: 50 chains; formula exact at 3 lambdas 41 (0.82); window count equal 0.82, within one 0.92; stable-depth chains 13/13
+kappa=1e-64: 18 chains; formula exact at 3 lambdas 15 (0.83); window count equal 0.83, within one 0.89; stable-depth chains 5/5

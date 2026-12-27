@@ -1,0 +1,212 @@
+\section{Numerical experiments}\label{sec:num}
+In all experiments $\ln a_n=u_n-m/2$ and $\ln b_n=u'_n+m/2$, where the $u_n,u'_n$ are independent and uniform on
+$[-1,1]$ and $m$ is a constant. Then $\xi_n=u_n-u'_n-m$, so $\E\xi_0=-m$, and $\sigma^2=2/3$ at the transition $m=0$.
+By Sylvester's law of inertia the number of eigenvalues of $L_\kappa$ below $\lambda$ is the number of negative pivots
+of $L_\kappa-\lambda$. One pass along the chain therefore counts them, and bisection in $\lambda$ gives $g_\kappa$ and
+single eigenvalues. Every figure can be reproduced from the programs and seeds in the repository named at the end.
+
+\subsection{What the localizer sees}
+Take $m=0$ and $\kappa=10^{-10}$. Theorem~\ref{thm:crit} puts the gap at the size
+$g=\kappa\ln^2(1/\kappa)/\sigma^2=7.95\times10^{-8}$, so the extrema that matter have depth
+$h=\ln(1/g)=16.35$ and are about $h^2/\sigma^2=401$ cells apart. Here a point $p$ is an $h$-maximum of $V$ if $V(p)$
+is the largest value of $V$ on an interval around $p$ at both ends of which $V$ is at most $V(p)-h$; $h$-minima are
+defined in the same way, and the two kinds alternate \cite{NP}. Figure~\ref{fig:path} shows one chain with its
+$h$-extrema.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\textwidth, height=4.6cm, xlabel={$n\sigma^2/h^2$}, ylabel={$V(n)/h$}, xmin=-3, xmax=3,
+legend style={font=\footnotesize, at={(0.02,0.98)}, anchor=north west}]
+\addplot[black, thin] table[x=u, y=v] {figs/path.dat};
+\addplot[only marks, mark=triangle*, mark size=2.6pt, red!75!black] table[x=u, y=v] {figs/maxima.dat};
+\addplot[only marks, mark=square*, mark size=1.9pt, blue!75!black] table[x=u, y=v] {figs/minima.dat};
+\legend{$V/h$, $h$-maxima, $h$-minima}
+\end{axis}
+\end{tikzpicture}
+\caption{The potential of one chain at the transition and its extrema of depth $h=16.35$.}\label{fig:path}
+\end{figure}
+
+The localizer can be centred at any cell $x_0$ of the chain, by replacing $X$ with $X-x_0$. Figure~\ref{fig:half}
+shows its half-signature and its gap as $x_0$ runs along the chain of Figure~\ref{fig:path}. The half-signature takes
+only the values $-1$ and $0$. It is $-1$ from an $h$-maximum to the next $h$-minimum and $0$ from a minimum to the next
+maximum: when $x_0$ passes the position of a zero mode, one eigenvalue of the localizer changes sign. The variable
+$\eta$ of Theorem~\ref{thm:crit} records which of the two kinds of stretch contains the centre. The gap is small near
+the extrema and of order $\kappa h^2/\sigma^2$ times the distance to them, in units of $h^2/\sigma^2$, in between.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=10pt, x descriptions at=edge bottom},
+width=0.95\textwidth, xmin=-3, xmax=3]
+\nextgroupplot[height=3.2cm, ylabel={half-signature}, ymin=-1.3, ymax=0.3, ytick={-1,0}]
+\addplot[black, thick, const plot mark mid] table[x=u, y=half] {figs/marker.dat};
+\nextgroupplot[height=4.2cm, xlabel={$x_0\sigma^2/h^2$}, ylabel={rescaled gap}, ymin=0]
+\addplot[black, thin] table[x=u, y=gap] {figs/marker.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Half-signature (above) and $\sigma^2g_\kappa/(\kappa\ln^2g_\kappa)$ (below) of the localizer centred at the
+cell $x_0$, for the chain of Figure~\ref{fig:path}.}\label{fig:half}
+\end{figure}
+
+With the centre at $x_0=0$ the eigenvalue closest to zero is $\lambda=7.10\times10^{-9}=71\kappa$. Its eigenvector,
+in Figure~\ref{fig:mode}, follows $e^{2V}$ around the $h$-maximum at cell $49$, as in Lemma~\ref{lem:mode}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\textwidth, height=4.6cm, xlabel={$n\sigma^2/h^2$}, ylabel={$\log_{10}$}, xmin=-3, xmax=3,
+ymin=-30, ymax=6, restrict y to domain=-60:10,
+legend style={font=\footnotesize, at={(0.02,0.98)}, anchor=north west}]
+\addplot[black!45, very thick] table[x=u, y expr=(\thisrow{v}-0.835437)*14.199] {figs/path.dat};
+\addplot[red!75!black, thin] table[x=u, y=w] {figs/mode.dat};
+\legend{$e^{2V(n)-2\max V}$, {$|\psi_n|^2/\max|\psi|^2$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The eigenvector of the smallest eigenvalue against the weight $e^{2V}$. Here $|\psi_n|^2$ is the larger of
+the two entries in cell $n$, and values below $10^{-40}$ are not shown.}\label{fig:mode}
+\end{figure}
+
+\subsection{The pivots}
+Figure~\ref{fig:pivot} shows the pivots behind Lemma~\ref{lem:down}. The chain has $m=0$ and $\kappa=10^{-10}$, the
+level is $\lambda\in[-g,g]$ with $g=\kappa R$ and $R=119$ cells, and $V$ falls across the centre. The absolute value of
+the pivot $y_n$ follows $e^{-2V(n)}$ until it reaches $a_n^2/(\kappa|n|)$. It reaches this size at one cell, $n=97$,
+which is the only one where $a_n^2+\kappa ny_n<0$. The number of eigenvalues below $\lambda$ is the same for every
+$\lambda\in[-g,g]$, so $(-g,g)$ is free of spectrum, and the half-signature is $-1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\textwidth, height=5.4cm, xlabel={cell $n$}, ylabel={$\log_{10}$}, xmin=-700, xmax=700,
+legend style={font=\footnotesize, at={(0.5,-0.27)}, anchor=north, /tikz/every even column/.append style={column sep=6pt}}, legend columns=4]
+\addplot[only marks, mark=*, mark size=0.7pt, black] table[x=n, y=y] {figs/pivotneg.dat};
+\addplot[only marks, mark=o, mark size=1.1pt, red!75!black] table[x=n, y=y] {figs/pivotpos.dat};
+\addplot[blue!75!black, thin] table[x=n, y=v] {figs/pivot.dat};
+\addplot[black!50, densely dashed] table[x=n, y=thr] {figs/pivot.dat};
+\legend{{$|y_n|$, $y_n<0$}, {$|y_n|$, $y_n>0$}, {$e^{-2V(n)}$ times a constant}, {$a_n^2/(\kappa|n|)$}}
+\end{axis}
+\end{tikzpicture}
+\caption{Pivots of the localizer at $\lambda=0$ along a falling stretch of the potential (every second cell is
+plotted).}\label{fig:pivot}
+\end{figure}
+
+\subsection{The law of the gap at the transition}
+Since $\ln g_\kappa/\ln\kappa\to1$, Theorem~\ref{thm:crit} holds with $\ln g_\kappa$ in place of $\ln\kappa$. We plot
+this form, $X_\kappa=\sigma^2g_\kappa/(\kappa\ln^2g_\kappa)$\phantomsection\label{nt:X}: the depth of the extrema that carry the small
+eigenvalues is $\ln(1/g)$, and at the values of $\kappa$ that can be reached it is still far from $\ln(1/\kappa)$.
+Figure~\ref{fig:law} compares the empirical tails of $X_\kappa$ with $S$ for $4000$, $2000$ and $800$ chains at
+$\kappa=10^{-6}$, $10^{-12}$ and $10^{-24}$, with $\ln a_n$ and $\ln b_n$ uniform on $[-1,1]$ and
+$\rho=\lfloor10h_0^2/\sigma^2\rfloor$. The sample means are $0.387$, $0.404$ and $0.413$, against
+$\E\zeta=5/12\approx0.417$, and the medians are $0.258$, $0.278$ and $0.282$, against $0.294$ for $\zeta$. The
+half-signature is $-1$ in $50.6\%$, $50.8\%$ and $50.1\%$ of the chains. The mean of $X_\kappa$ over the chains with
+$s_\kappa=-1$ and over those with $s_\kappa=0$ is $0.370$ and $0.404$ at $10^{-6}$, $0.411$ and $0.397$ at
+$10^{-12}$, and $0.427$ and $0.399$ at $10^{-24}$. The last two pairs agree within the sampling error, as the
+independence of $\zeta$ and $\eta$ suggests.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.54\textwidth, height=5.4cm, xlabel={$x$}, ylabel={$\P(X_\kappa>x)$}, xmin=0, xmax=1.5, ymin=0,
+ymax=1, legend style={font=\footnotesize}]
+\addplot[black, thick] table[x=x, y=S] {figs/law.dat};
+\addplot[blue!75!black, densely dotted, thick] table[x=x, y=k0] {figs/law.dat};
+\addplot[orange!85!black, densely dashed] table[x=x, y=k1] {figs/law.dat};
+\addplot[red!75!black] table[x=x, y=k2] {figs/law.dat};
+\legend{$S(x)$, $\kappa=10^{-6}$, $\kappa=10^{-12}$, $\kappa=10^{-24}$}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.44\textwidth, height=5.4cm, xlabel={$x$}, ylabel={density of $\zeta$}, xmin=0, xmax=1.5,
+ymin=0]
+\addplot[black, thick] table[x=x, y=f] {figs/limit.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the limit $S$ of \eqref{S} and the empirical tails of $X_\kappa$. Right: the density $-S'$ of the
+limit.}\label{fig:law}
+\end{figure}
+
+\subsection{Eigenvalues and extrema}
+Theorem~\ref{thm:spec} says that each eigenvalue of size at most $g$ comes from one extremum of depth $\ln(1/g)$,
+with the eigenvalue close to $\kappa$ times its position at a maximum and to $-\kappa$ times its position at a
+minimum. We test this on $40$ chains with $\kappa=10^{-16}$, the window $[-E,E)$ with
+$E=2\kappa\ln^2(1/\kappa)/\sigma^2$, and $h=\ln(1/E)$. In $32$ chains the number of eigenvalues in the window equals
+the number of predicted values in it. For these chains Figure~\ref{fig:scatter} pairs the two lists in increasing
+order: of the $204$ pairs, half differ by less than $0.009$ in units of $h^2/\sigma^2$ and $181$ by less than $0.1$.
+The others come from chains in which an extremum of depth close to $h$ is counted on one side only, which shifts the
+pairing. Table~\ref{tab:match} compares the two counts over more chains and a wider range of $\kappa$; they agree
+in about $95\%$ of the chains at the two smallest values.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.55\textwidth, height=0.55\textwidth, xlabel={predicted value, units of $\kappa h^2/\sigma^2$},
+ylabel={eigenvalue, units of $\kappa h^2/\sigma^2$}]
+\addplot[black!40, domain=-3.4:3.4] {x};
+\addplot[only marks, mark=*, mark size=1pt, black] table[x=x, y=e] {figs/scatter.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Eigenvalues of the localizer against the values predicted from the extrema of $V$, for
+$\kappa=10^{-16}$.}\label{fig:scatter}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$\kappa$ & $h$ & chains & same number & differ by at most one\\
+\midrule
+$10^{-6}$ & $8.73$ & $400$ & $69\%$ & $85\%$\\
+$10^{-10}$ & $16.92$ & $400$ & $83\%$ & $94\%$\\
+$10^{-16}$ & $29.80$ & $300$ & $91\%$ & $97\%$\\
+$10^{-24}$ & $47.41$ & $200$ & $95\%$ & $98\%$\\
+$10^{-32}$ & $65.25$ & $150$ & $94\%$ & $96\%$\\
+\bottomrule
+\end{tabular}
+\caption{Number of eigenvalues in $[-g,g)$ against the number of $h$-extrema within $g/\kappa$ of the centre, for
+$g=\kappa\,(0.75\ln(1/\kappa))^2/\sigma^2$ and $h=\ln(1/g)$.}\label{tab:match}
+\end{table}
+
+\subsection{Griffiths phases}
+For $m>0$ the number $\mu$ of Theorem~\ref{thm:griff} is the positive root of
+$\ln\big(\sinh(2\mu)/(2\mu)\big)=\mu m$; Figure~\ref{fig:exponent} shows the exponent $1/(1+2\mu)$. The eigenvalue
+that gives the gap sits within about $g_\kappa/\kappa$ cells of the centre, so it is enough to take
+$\rho=\lfloor6\kappa^{-2\mu/(1+2\mu)}\rfloor+200$ here, much less than $1/\kappa$. For $m=0.3$ and $m=0.6$ we
+computed the median of $g_\kappa$ for $\kappa=10^{-3},\ldots,10^{-6}$, over $60$ chains ($40$ at $10^{-6}$),
+Figure~\ref{fig:grif}. The least squares slopes of $\log_{10}$ of the median against $\log_{10}\kappa$ are $0.47$ for
+$m=0.3$, where the theorem gives $0.52$, and $0.340$ for $m=0.6$, where it gives $0.331$. Convergence is slower nearer
+the transition, where rare regions of the other phase are less rare. In every chain at $m=0.6$, and in at least $97\%$
+of the chains at $m=0.3$, the half-signature is $-1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth, height=4.8cm, xlabel={$m=-\E\xi_0$}, ylabel={exponent}, xmin=0, xmax=1.8,
+ymin=0, ymax=1.05, legend style={font=\footnotesize}]
+\addplot[black, thick] table[x=m, y=alpha] {figs/exponent.dat};
+\addplot[only marks, mark=*, red!75!black] coordinates {(0.3,0.4675) (0.6,0.3400)};
+\legend{$1/(1+2\mu)$, measured slope}
+\end{axis}
+\end{tikzpicture}
+\caption{The exponent of Theorem~\ref{thm:griff} for uniform logarithms of the hoppings.}\label{fig:exponent}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.7\textwidth, height=5.4cm, xlabel={$\log_{10}\kappa$}, ylabel={$\log_{10}g_\kappa$},
+legend style={font=\footnotesize, at={(0.02,0.98)}, anchor=north west}]
+\addplot[only marks, mark=*, black, error bars/.cd, y dir=both, y explicit]
+table[x=lk, y=med, y error plus expr=\thisrow{q3}-\thisrow{med}, y error minus expr=\thisrow{med}-\thisrow{q1}]
+{figs/grif3.dat};
+\addplot[only marks, mark=square*, red!75!black, error bars/.cd, y dir=both, y explicit]
+table[x=lk, y=med, y error plus expr=\thisrow{q3}-\thisrow{med}, y error minus expr=\thisrow{med}-\thisrow{q1}]
+{figs/grif6.dat};
+\addplot[black, densely dashed, domain=-6.2:-2.8, forget plot] {0.5195*x+0.0097};
+\addplot[red!75!black, densely dashed, domain=-6.2:-2.8, forget plot] {0.3311*x-0.1013};
+\legend{$m=0.3$, $m=0.6$}
+\end{axis}
+\end{tikzpicture}
+\caption{Median gap away from the transition, with quartiles. The dashed lines have the slopes $1/(1+2\mu)$ of
+Theorem~\ref{thm:griff} and pass through the mean of the data.}\label{fig:grif}
+\end{figure}
